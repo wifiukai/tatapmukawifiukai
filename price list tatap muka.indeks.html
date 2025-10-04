@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>WIFI UKAI - Blueprint Kelulusan Uji Kompetensi Apoteker Indonesia</title>
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Google Fonts: Poppins for body, Manrope for headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- SwiperJS CSS for 3D Carousel -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <style>
+        :root {
+            /* Palette Warna Modern & Profesional */
+            --bg-dark: #0D1117;
+            --bg-card: #161B22;
+            --border-color: rgba(139, 148, 158, 0.2);
+            --primary-glow: #58A6FF;
+            --secondary-glow: #F72585;
+            --tertiary-glow: #7209B7;
+            --cyan-glow: #4CC9F0;
+            --accent-gold: #FFD700;
+            --text-primary: #E6EDF3;
+            --text-secondary: #8B949E;
+            --success-glow: #3FB950;
+
+            /* iOS Safe Area Insets */
+            --safe-area-inset-top: env(safe-area-inset-top, 0px);
+            --safe-area-inset-right: env(safe-area-inset-right, 0px);
+            --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-area-inset-left: env(safe-area-inset-left, 0px);
+        }
+        
+        /* Reset & Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+            -webkit-overflow-scrolling: touch; /* Better scrolling on iOS */
+        }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+        /* --- Animated Gradient Mesh Background --- */
+        .gradient-mesh-background {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; overflow: hidden; opacity: 0.2; filter: blur(120px);
+        }
+        .mesh-shape {
+            position: absolute; border-radius: 50%;
+            mix-blend-mode: screen; will-change: transform;
+            animation: moveMesh 30s infinite alternate;
+        }
+        .shape-1 { width: 600px; height: 600px; background-color: var(--primary-glow); top: -150px; left: -150px; }
+        .shape-2 { width: 500px; height: 500px; background-color: var(--secondary-glow); bottom: -100px; right: -100px; animation-direction: alternate-reverse; animation-duration: 25s; }
+        .shape-3 { width: 450px; height: 450px; background-color: var(--cyan-glow); top: 50%; left: 50%; transform: translate(-50%, -50%); animation-duration: 35s; }
+        @keyframes moveMesh {
+            from { transform: translate(0, 0) rotate(0deg); }
+            to { transform: translate(150px, 100px) rotate(270deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .mesh-shape { animation: none; }
+        }
+
+        /* --- Site Header --- */
+        .site-header {
+            position: fixed; top: 0; left: 0; width: 100%;
+            padding: 16px 0; z-index: 1000;
+            padding-top: calc(16px + var(--safe-area-inset-top)); /* Safe Area for Notch */
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .site-header.scrolled {
+            background-color: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Manrope', sans-serif; font-size: 24px; font-weight: 800; text-decoration: none; color: var(--text-primary); }
+        .main-nav ul { display: flex; list-style: none; gap: 32px; }
+        .main-nav a { color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.3s ease; }
+        .main-nav a:hover { color: var(--text-primary); }
+        .header-cta {
+            background-color: var(--primary-glow); color: var(--bg-dark);
+            padding: 8px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .header-cta:hover { transform: scale(1.05); box-shadow: 0 0 15px rgba(88, 166, 255, 0.4); }
+        .mobile-menu-toggle { display: none; }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh; /* Fallback for older browsers */
+            min-height: 100dvh; /* Dynamic viewport height for mobile */
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 80px 0; position: relative;
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
+            border: 1px solid var(--border-color); border-radius: 50px; font-size: 14px;
+            font-weight: 500; margin-bottom: 24px; background: rgba(13, 17, 23, 0.5);
+            backdrop-filter: blur(10px); animation: fadeIn 1s 0.2s backwards;
+        }
+        .hero-title {
+            font-family: 'Manrope', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800; line-height: 1.1; margin-bottom: 20px;
+            letter-spacing: -0.03em; animation: fadeIn 1s 0.4s backwards;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary-glow), var(--secondary-glow));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; animation: gradient-flow 5s infinite alternate;
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--text-secondary);
+            max-width: 750px; margin: 0 auto 32px; animation: fadeIn 1s 0.6s backwards;
+        }
+        .hero-cta {
+            display: inline-flex; align-items: center; gap: 12px; padding: 16px 40px;
+            background: var(--primary-glow); color: var(--bg-dark); font-size: 16px; min-height: 48px;
+            font-weight: 600; text-decoration: none; border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 20px rgba(88, 166, 255, 0.3);
+            animation: fadeIn 1s 0.8s backwards, heartbeat 1.5s infinite 1s;
+        }
+        .hero-cta:active { transform: scale(0.95); }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 10% { transform: scale(1.03); } 20% { transform: scale(1); } 30% { transform: scale(1.05); } 40% { transform: scale(1); } 100% { transform: scale(1); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* --- Promo Banner & Why Us & Testimonials --- */
+        .promo-banner { background: linear-gradient(90deg, #F85149, var(--accent-gold)); padding: 24px; text-align: center; color: var(--bg-dark); }
+        .promo-title { font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 600; letter-spacing: 0.5px; margin-bottom: 16px; }
+        .countdown { display: flex; justify-content: center; gap: 16px; }
+        .countdown-item { display: flex; flex-direction: column; }
+        .countdown-number { font-family: 'Manrope', sans-serif; font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 800; line-height: 1; }
+        .countdown-label { font-size: 0.8rem; font-weight: 500; text-transform: uppercase; }
+        .section { padding: 100px 0; border-bottom: 1px solid var(--border-color); }
+        .section-header { text-align: center; max-width: 800px; margin: 0 auto 64px; }
+        .section-badge { display: inline-block; padding: 8px 16px; border: 1px solid var(--border-color); border-radius: 50px; font-size: 13px; font-weight: 500; color: var(--primary-glow); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; background: rgba(13, 17, 23, 0.5); }
+        .section-title { font-family: 'Manrope', sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin-bottom: 16px; letter-spacing: -0.02em; }
+        .section-subtitle { font-size: clamp(1rem, 2vw, 1.1rem); color: var(--text-secondary); }
+        .why-us-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; text-align: center; perspective: 1500px; }
+        .why-us-item { background: var(--bg-card); padding: 32px 24px; border-radius: 16px; border: 1px solid var(--border-color); position: relative; overflow: hidden; transition: transform 0.1s ease, box-shadow 0.3s ease; transform-style: preserve-3d; animation: cardFloatSubtle 6s ease-in-out infinite; }
+        .why-us-item:nth-child(2) { animation-delay: -2s; } .why-us-item:nth-child(3) { animation-delay: -4s; }
+        @keyframes cardFloatSubtle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .why-us-item::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 16px; padding: 2px; background: conic-gradient(from var(--angle), transparent, var(--primary-glow), transparent); animation: rotate-glow 8s linear infinite; opacity: 0; transition: opacity 0.5s; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+        .why-us-item:hover::before { opacity: 1; }
+        .why-us-item:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .why-us-icon { font-size: 2.5rem; margin-bottom: 16px; color: var(--primary-glow); transition: transform 0.3s ease; }
+        .why-us-item:hover .why-us-icon { transform: scale(1.1) translateY(-5px); }
+        .why-us-title { font-family: 'Manrope', sans-serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+        .why-us-text { color: var(--text-secondary); font-size: 0.95rem; }
+        .testimonials-container { max-width: 700px; margin: 0 auto; height: 450px; position: relative; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%); }
+        .testimonials-container:hover .scrolling-wrapper { animation-play-state: paused; }
+        .scrolling-wrapper { display: flex; flex-direction: column; gap: 24px; animation: scroll-up 40s linear infinite; }
+        @keyframes scroll-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+        .testimonial-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px; }
+        .testimonial-text { flex-grow: 1; font-style: italic; color: var(--text-secondary); margin-bottom: 16px; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .testimonial-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background-color: var(--border-color); }
+        .author-info h4 { font-weight: 600; }
+        .author-info p { font-size: 0.9rem; color: var(--text-secondary); }
+        .stars { color: var(--accent-gold); margin-top: 4px; }
+
+        /* --- Advanced 3D Packages Section --- */
+        .packages-container { perspective: 2000px; overflow: hidden; text-align: center;}
+        .swiper-container { width: 100%; padding: 50px 0; transform-style: preserve-3d; position: relative; will-change: transform; }
+        .swiper-slide { width: 360px; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s; opacity: 0.7; will-change: transform, opacity; }
+        .swiper-slide-prev { transform: translateX(-50%) rotateY(15deg) scale(0.9); }
+        .swiper-slide-next { transform: translateX(50%) rotateY(-15deg) scale(0.9); }
+        .swiper-slide-active { opacity: 1; transform: translateZ(50px) scale(1); }
+        .swiper-slide-active .package-card { animation: cardFloat 5s ease-in-out infinite; }
+        .swiper-slide-active .package-card.featured { animation: cardFloatFeatured 5s ease-in-out infinite; }
+        @keyframes cardFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes cardFloatFeatured { 0%, 100% { transform: translateY(0) scale(1.02); } 50% { transform: translateY(-15px) scale(1.05); } }
+        .package-card { background: var(--bg-card); border-radius: 20px; padding: 32px; position: relative; overflow: hidden; height: 100%; transform-style: preserve-3d; transition: transform 0.5s ease; text-align: left; }
+        .package-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 20px; padding: 2px; background: conic-gradient(from var(--angle), transparent, var(--primary-glow), transparent); animation: rotate-glow 8s linear infinite; opacity: 0; transition: opacity 0.5s; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+        .package-card.featured::before { background: conic-gradient(from var(--angle), transparent, var(--accent-gold), transparent); }
+        .swiper-slide-active .package-card::before { opacity: 1; }
+        @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+        @keyframes rotate-glow { to { --angle: 360deg; } }
+        .package-label { display: inline-block; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; background: rgba(88, 166, 255, 0.1); color: var(--primary-glow); }
+        .package-card.featured .package-label { background: rgba(255, 215, 0, 0.1); color: var(--accent-gold); animation: pulse-badge 2s infinite; }
+        @keyframes pulse-badge { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.3); } 70% { transform: scale(1.05); box-shadow: 0 0 10px 15px rgba(255, 215, 0, 0); } }
+        .package-price { font-family: 'Manrope', sans-serif; font-size: 36px; font-weight: 800; color: var(--primary-glow); margin: 8px 0 16px; transition: text-shadow 0.3s ease; }
+        .swiper-slide-active .package-price { animation: price-glow 2s infinite; }
+        .swiper-slide-active .package-card.featured .package-price { color: var(--accent-gold); animation: price-glow-featured 2s infinite; }
+        @keyframes price-glow { 0%, 100% { text-shadow: 0 0 8px var(--primary-glow); } 50% { text-shadow: 0 0 16px var(--primary-glow); } }
+        @keyframes price-glow-featured { 0%, 100% { text-shadow: 0 0 8px var(--accent-gold); } 50% { text-shadow: 0 0 16px var(--accent-gold); } }
+        .package-features { margin: 24px 0; border-top: 1px solid var(--border-color); padding-top: 24px; flex-grow: 1; }
+        .feature-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; font-size: 15px; color: var(--text-secondary); opacity: 0; transform: translateX(-20px); transition: opacity 0.5s ease, transform 0.5s ease; will-change: opacity, transform; }
+        .feature-item .feature-icon { color: var(--success-glow); flex-shrink: 0; margin-top: 3px; transition: transform 0.3s; }
+        .feature-item:hover .feature-icon { transform: scale(1.2); }
+        .swiper-slide-active .feature-item { opacity: 1; transform: translateX(0); }
+        .swiper-slide-active .feature-item:nth-child(1) { transition-delay: 0.2s; }
+        .swiper-slide-active .feature-item:nth-child(2) { transition-delay: 0.3s; }
+        .swiper-slide-active .feature-item:nth-child(3) { transition-delay: 0.4s; }
+        .swiper-slide-active .feature-item:nth-child(4) { transition-delay: 0.5s; }
+        .swiper-slide-active .feature-item:nth-child(5) { transition-delay: 0.6s; }
+        .swiper-slide-active .feature-item:nth-child(6) { transition-delay: 0.7s; }
+        #central-cta-button { display: inline-flex; align-items: center; justify-content: center; min-width: 280px; margin-top: 40px; min-height: 48px; padding: 14px 32px; background-color: var(--primary-glow); color: var(--bg-dark); text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 16px; border: none; transition: all 0.3s ease; position: relative; overflow: hidden; animation: pulse-button 2.5s infinite; }
+        #central-cta-button.featured { background-color: var(--accent-gold); animation-name: pulse-button-featured; }
+        #central-cta-button:active { transform: scale(0.95); }
+        @keyframes pulse-button { 0%, 100% { box-shadow: 0 0 15px var(--primary-glow); } 50% { box-shadow: 0 0 25px var(--primary-glow); } }
+        @keyframes pulse-button-featured { 0%, 100% { box-shadow: 0 0 15px var(--accent-gold); } 50% { box-shadow: 0 0 25px var(--accent-gold); } }
+        .swiper-button-next, .swiper-button-prev { background-color: rgba(30, 30, 30, 0.5); backdrop-filter: blur(5px); width: 50px; height: 50px; border-radius: 50%; color: var(--text-primary); transition: transform 0.3s ease, background-color 0.3s ease; }
+        .swiper-button-next:hover, .swiper-button-prev:hover { transform: scale(1.1); background-color: rgba(50, 50, 50, 0.7); }
+        .swiper-button-next::after, .swiper-button-prev::after { font-size: 24px; }
+        .swiper-pagination-bullet { background-color: var(--text-secondary); transition: width 0.3s ease; }
+        .swiper-pagination-bullet-active { background-color: var(--primary-glow); width: 24px; border-radius: 5px; }
+        .package-name { font-family: 'Manrope', sans-serif; font-size: 28px; font-weight: 700; }
+        .package-description { font-size: 15px; color: var(--text-secondary); min-height: 50px; }
+
+        /* --- Footer & WhatsApp & Watermark --- */
+        .footer { padding: 80px 24px calc(40px + var(--safe-area-inset-bottom)); text-align: center; border-bottom: none; }
+        .footer-content { max-width: 900px; margin: 0 auto; }
+        .footer-title { font-family: 'Manrope', sans-serif; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 16px; }
+        .footer-subtitle { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text-secondary); margin-bottom: 32px; }
+        .footer-highlight { font-weight: 600; color: var(--accent-gold); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .links-grid { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--border-color); }
+        .footer-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.3s ease; min-height: 44px; }
+        .footer-link:hover { background: var(--bg-dark); color: var(--text-primary); border-color: var(--primary-glow); }
+        .footer-bottom { margin-top: 48px; color: var(--text-secondary); font-size: 14px; }
+        .whatsapp-float { position: fixed; bottom: calc(32px + var(--safe-area-inset-bottom)); right: calc(32px + var(--safe-area-inset-right)); width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 25px rgba(37, 211, 102, 0.4); z-index: 1000; text-decoration: none; transition: all 0.3s ease; animation: bounce-float 3s ease-in-out infinite; }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 0 40px rgba(37, 211, 102, 0.6); }
+        @keyframes bounce-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .watermark { position: fixed; bottom: calc(32px + var(--safe-area-inset-bottom)); left: calc(32px + var(--safe-area-inset-left)); font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 500; color: var(--text-secondary); opacity: 0.75; z-index: 999; pointer-events: none; white-space: nowrap; transition: opacity 0.5s; text-shadow: 0 1px 10px var(--bg-dark); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; will-change: opacity, transform; }
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+        
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) { .section { padding: 80px 0; } }
+        @media (max-width: 768px) {
+            .main-nav, .header-cta { display: none; }
+            .mobile-menu-toggle { display: block; background: none; border: none; cursor: pointer; width: 30px; height: 22px; position: relative; z-index: 1002; }
+            .mobile-menu-toggle span { display: block; width: 100%; height: 3px; background-color: var(--text-primary); border-radius: 3px; transition: all 0.3s ease-in-out; position: absolute; left: 0; }
+            .mobile-menu-toggle span:nth-child(1) { top: 0; } .mobile-menu-toggle span:nth-child(2) { top: 50%; transform: translateY(-50%); } .mobile-menu-toggle span:nth-child(3) { bottom: 0; }
+            body.menu-open .mobile-menu-toggle span:nth-child(1) { top: 50%; transform: translateY(-50%) rotate(45deg); } body.menu-open .mobile-menu-toggle span:nth-child(2) { opacity: 0; } body.menu-open .mobile-menu-toggle span:nth-child(3) { bottom: 50%; transform: translateY(50%) rotate(-45deg); }
+            .main-nav { display: flex; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background-color: rgba(13, 17, 23, 0.95); backdrop-filter: blur(15px); flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transform: translateY(-20px); transition: opacity 0.3s ease, transform 0.3s ease; }
+            body.menu-open .main-nav { opacity: 1; pointer-events: auto; transform: translateY(0); }
+            .main-nav ul { flex-direction: column; text-align: center; font-size: 24px; }
+            .container { padding: 0 20px; }
+            .hero-title { font-size: clamp(2.2rem, 10vw, 3rem); }
+            .section-title { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+            .swiper-container { padding-left: 0; padding-right: 0; }
+            .swiper-slide { width: 80%; max-width: 300px; opacity: 1; transform: none !important; }
+            .swiper-slide-prev, .swiper-slide-next { transform: scale(0.85) !important; opacity: 0.6; }
+            .swiper-slide-active { transform: scale(1) !important; }
+            .swiper-button-next, .swiper-button-prev { display: none; }
+            .packages-container { perspective: none; }
+            .watermark { left: 24px; bottom: calc(24px + var(--safe-area-inset-bottom)); }
+        }
+        @media (max-width: 480px) {
+            body { line-height: 1.6; } .container { padding: 0 16px; } .section { padding: 60px 0; } .hero-badge { font-size: 13px; } .hero-subtitle { font-size: 1rem; } .hero-cta { padding: 14px 32px; }
+            .package-card { padding: 24px; } .package-name { font-size: 24px; } .package-price { font-size: 32px; } .feature-item { font-size: 14px; }
+            .whatsapp-float { width: 56px; height: 56px; bottom: calc(24px + var(--safe-area-inset-bottom)); right: calc(24px + var(--safe-area-inset-right)); }
+            .footer-link { padding: 10px 16px; font-size: 13px; } .watermark { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+        @media (max-height: 450px) and (orientation: landscape) { .hero { min-height: 500px; } }
+
+        /* --- Registration Modal --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .modal-overlay.visible { opacity: 1; pointer-events: auto; }
+        .modal-content { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 32px; width: 90%; max-width: 500px; text-align: left; transform: scale(0.95); transition: transform 0.3s ease; }
+        .modal-overlay.visible .modal-content { transform: scale(1); }
+        .modal-title { font-family: 'Manrope', sans-serif; font-size: 24px; text-align: center; margin-bottom: 24px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 14px; color: var(--text-secondary); }
+        .form-group input, .form-group select { width: 100%; padding: 12px; background-color: var(--bg-dark); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-size: 16px; min-height: 48px; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary-glow); box-shadow: 0 0 10px var(--primary-glow); }
+        .checkbox-group { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+        .checkbox-group input { width: auto; } .checkbox-group label { margin: 0; font-size: 13px; }
+        .modal-buttons { display: flex; gap: 16px; margin-top: 32px; }
+        .modal-button { flex: 1; padding: 12px 24px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-block; text-align: center; min-height: 48px; }
+        .modal-button.confirm { background-color: var(--primary-glow); color: var(--bg-dark); }
+        .modal-button.confirm:active { transform: scale(0.95); }
+        .modal-button.cancel { background-color: var(--border-color); color: var(--text-primary); }
+        .modal-button.cancel:active { background-color: #444; }
+    </style>
+</head>
+<body>
+    <div class="gradient-mesh-background">
+        <div class="mesh-shape shape-1"></div>
+        <div class="mesh-shape shape-2"></div>
+        <div class="mesh-shape shape-3"></div>
+    </div>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">WIFI UKAI</a>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#keunggulan">Keunggulan</a></li>
+                        <li><a href="#testimoni">Testimoni</a></li>
+                        <li><a href="#paket">Program</a></li>
+                    </ul>
+                </nav>
+                <a href="#paket" class="header-cta">Daftar Sekarang</a>
+                <button class="mobile-menu-toggle" aria-label="Buka Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge"><span>Tingkat Kelulusan 98% | Angkatan 2026</span></div>
+                <h1 class="hero-title">
+                    Blueprint Kelulusan UKAI.
+                    <br>
+                    <span class="gradient-text">Genggam Gelar Apoteker Anda.</span>
+                </h1>
+                <p class="hero-subtitle">Metode bimbingan teruji yang mengubah persiapan UKAI dari beban menjadi sebuah kepastian. Kami tidak hanya mengajar, kami menciptakan apoteker kompeten.</p>
+                <a href="#paket" class="hero-cta">
+                    <span>Lihat Program Kami</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+        </section>
+        
+        <div class="promo-banner">
+            <p class="promo-title">PENDAFTARAN PROMO UKAI AGUSTUS 2026 BERAKHIR DALAM:</p>
+            <div class="countdown" id="countdown-timer">
+                <div class="countdown-item"><span class="countdown-number" id="days">0</span><span class="countdown-label">Hari</span></div>
+                <div class="countdown-item"><span class="countdown-number" id="hours">0</span><span class="countdown-label">Jam</span></div>
+                <div class="countdown-item"><span class="countdown-number" id="minutes">0</span><span class="countdown-label">Menit</span></div>
+                <div class="countdown-item"><span class="countdown-number" id="seconds">0</span><span class="countdown-label">Detik</span></div>
+            </div>
+        </div>
+        
+        <section id="keunggulan" class="section why-us">
+            <div class="container">
+                 <div class="section-header reveal"><h2 class="section-title">Mengapa Kami Berbeda?</h2></div>
+                <div class="why-us-grid">
+                    <div class="why-us-item reveal">
+                        <div class="why-us-icon">🎯</div>
+                        <h3 class="why-us-title">Blueprint Teruji</h3>
+                        <p class="why-us-text">Kurikulum kami didesain dari analisis ribuan soal UKAI lampau, menargetkan materi paling krusial untuk kelulusan Anda.</p>
+                    </div>
+                    <div class="why-us-item reveal">
+                        <div class="why-us-icon">👨‍🏫</div>
+                        <h3 class="why-us-title">Mentor Praktisi Ahli</h3>
+                        <p class="why-us-text">Belajar dari apoteker senior yang tidak hanya paham teori, tapi juga sukses menaklukkan UKAI dan dunia kerja nyata.</p>
+                    </div>
+                    <div class="why-us-item reveal">
+                        <div class="why-us-icon">📈</div>
+                        <h3 class="why-us-title">Tingkat Kelulusan 98%</h3>
+                        <p class="why-us-text">Angka adalah bukti. Bergabunglah dengan ribuan alumni yang telah membuktikan metode kami dan kini sukses berkarier.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="testimoni" class="section testimonials">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-badge">Kata Alumni</span>
+                    <h2 class="section-title">Jangan Hanya Percaya Kata Kami</h2>
+                    <p class="section-subtitle">Dengarkan langsung dari mereka yang telah merasakan transformasi dan meraih gelar apoteker bersama kami.</p>
+                </div>
+                <div class="testimonials-container">
+                    <div class="scrolling-wrapper">
+                        <!-- Testimonial cards are duplicated for a seamless loop -->
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">"Metode pembahasannya to the point, fokus ke soal-soal yang paling sering keluar. Try out rutin benar-benar mengukur kemampuan. Lulus UKAI jadi terasa jauh lebih ringan. Terima kasih WIFI UKAI!"</p>
+                            <div class="testimonial-author">
+                                <img class="testimonial-avatar" src="https://placehold.co/96x96/161B22/E6EDF3?text=A" alt="Avatar Annisa" loading="lazy">
+                                <div class="author-info">
+                                    <h4>Annisa Rahmawati, Apt.</h4>
+                                    <p>Alumni Batch 2025</p>
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">"Awalnya ragu bisa membagi waktu antara kerja dan belajar, tapi kelas VIP sangat fleksibel. Mentornya sabar dan sangat membantu di luar jam bimbingan. Worth every penny!"</p>
+                            <div class="testimonial-author">
+                                <img class="testimonial-avatar" src="https://placehold.co/96x96/161B22/E6EDF3?text=B" alt="Avatar Budi" loading="lazy">
+                                <div class="author-info">
+                                    <h4>Budi Santoso, Apt.</h4>
+                                    <p>Alumni Batch 2025 (VIP)</p>
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">"Belajar bareng teman-teman di kelas Privat Group jadi semangat. Kita bisa diskusi kasus yang rumit sampai tuntas. Simulasi OSCE-nya realistis banget, jadi gak kaget pas ujian sebenarnya."</p>
+                            <div class="testimonial-author">
+                                <img class="testimonial-avatar" src="https://placehold.co/96x96/161B22/E6EDF3?text=C" alt="Avatar Cindy" loading="lazy">
+                                <div class="author-info">
+                                    <h4>Cindy Putri, Apt.</h4>
+                                    <p>Alumni Batch 2025 (Privat Group)</p>
+                                     <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Duplicate set for infinite scroll -->
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">"Metode pembahasannya to the point, fokus ke soal-soal yang paling sering keluar. Try out rutin benar-benar mengukur kemampuan. Lulus UKAI jadi terasa jauh lebih ringan. Terima kasih WIFI UKAI!"</p>
+                            <div class="testimonial-author">
+                                <img class="testimonial-avatar" src="https://placehold.co/96x96/161B22/E6EDF3?text=A" alt="Avatar Annisa" loading="lazy">
+                                <div class="author-info">
+                                    <h4>Annisa Rahmawati, Apt.</h4>
+                                    <p>Alumni Batch 2025</p>
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">"Awalnya ragu bisa membagi waktu antara kerja dan belajar, tapi kelas VIP sangat fleksibel. Mentornya sabar dan sangat membantu di luar jam bimbingan. Worth every penny!"</p>
+                            <div class="testimonial-author">
+                                <img class="testimonial-avatar" src="https://placehold.co/96x96/161B22/E6EDF3?text=B" alt="Avatar Budi" loading="lazy">
+                                <div class="author-info">
+                                    <h4>Budi Santoso, Apt.</h4>
+                                    <p>Alumni Batch 2025 (VIP)</p>
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">"Belajar bareng teman-teman di kelas Privat Group jadi semangat. Kita bisa diskusi kasus yang rumit sampai tuntas. Simulasi OSCE-nya realistis banget, jadi gak kaget pas ujian sebenarnya."</p>
+                            <div class="testimonial-author">
+                                <img class="testimonial-avatar" src="https://placehold.co/96x96/161B22/E6EDF3?text=C" alt="Avatar Cindy" loading="lazy">
+                                <div class="author-info">
+                                    <h4>Cindy Putri, Apt.</h4>
+                                    <p>Alumni Batch 2025 (Privat Group)</p>
+                                     <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="paket" class="section">
+            <div class="packages-container">
+                <div class="section-header reveal">
+                    <span class="section-badge">Pilihan Program</span>
+                    <h2 class="section-title">Investasi Cerdas untuk Karier Anda</h2>
+                    <p class="section-subtitle">Ini bukan sekadar bimbingan. Ini adalah program akselerasi karier yang dirancang untuk satu tujuan: kelulusan mutlak Anda.</p>
+                </div>
+                <!-- Swiper -->
+                <div class="swiper-container">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide" data-paket="Reguler" data-cta-text="Pilih Paket Reguler">
+                            <div class="package-card">
+                                <div class="package-header">
+                                    <span class="package-label">Dasar Solid</span>
+                                    <h3 class="package-name">Reguler</h3>
+                                    <div class="package-price">Rp 1.700.000</div>
+                                    <p class="package-description">Pondasi kokoh untuk kelulusan. Strategi belajar paling efisien untuk Anda yang mandiri.</p>
+                                </div>
+                                <div class="package-features">
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>14 sesi transformasi intensif</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>10 simulasi ujian komprehensif</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>Kelas efektif (15-16 peserta)</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>Buku modul & 1000+ bank soal</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide" data-paket="VIP" data-cta-text="Upgrade ke VIP Sekarang" data-featured="true">
+                            <div class="package-card featured">
+                                <div class="package-header">
+                                    <span class="package-label">Pilihan Terlaris</span>
+                                    <h3 class="package-name">VIP</h3>
+                                    <div class="package-price">Rp 2.350.000</div>
+                                    <p class="package-description">Akselerasi pemahaman dengan pendampingan intensif dan fasilitas premium untuk hasil superior.</p>
+                                </div>
+                                <div class="package-features">
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>16 sesi transformasi premium</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>15 simulasi ujian intensif</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>Kelas fokus (9-10 peserta)</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>Merchandise & akses video rekaman</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>2x simulasi OSCE & bedah kasus</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide" data-paket="Privat Group" data-cta-text="Bentuk Grup Privat">
+                             <div class="package-card">
+                                <div class="package-header">
+                                    <span class="package-label">Fokus Maksimal</span>
+                                    <h3 class="package-name">Privat Group</h3>
+                                    <div class="package-price">Rp 4.000.000</div>
+                                    <p class="package-description">Lingkaran kecil, progres masif. Taklukkan soal-soal tersulit dengan bimbingan personal.</p>
+                                </div>
+                                <div class="package-features">
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>22 sesi mastery intensif</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>Simulasi ujian tak terbatas</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>Kelas eksklusif (3-5 peserta)</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>Merchandise & akses video rekaman</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>3x simulasi OSCE & analisis mendalam</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide" data-paket="Privat Mandiri" data-cta-text="Konsultasi Privat">
+                             <div class="package-card">
+                                <div class="package-header">
+                                    <span class="package-label">Jaminan Personal</span>
+                                    <h3 class="package-name">Privat Mandiri</h3>
+                                    <div class="package-price">Rp 8.000.000</div>
+                                    <p class="package-description">Kurikulum, mentor, dan jadwal yang 100% dirancang untuk menjamin kelulusan Anda.</p>
+                                </div>
+                                <div class="package-features">
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>28 sesi mentoring 1-on-1</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>Simulasi ujian tak terbatas</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>Jadwal fleksibel & mentor personal</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>Merchandise & akses video rekaman</span></div>
+                                    <div class="feature-item"><span class="feature-icon">✓</span> <span>3x simulasi OSCE & pembahasan total</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <button id="central-cta-button">Pilih Paket</button>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <h2 class="footer-title">Siap Mengunci Gelar Apoteker Anda?</h2>
+                    <p class="footer-subtitle">
+                        Waktu terbaik untuk memulai adalah sekarang. Amankan posisi Anda sebelum <span class="footer-highlight">promo berakhir</span> dan mulailah perjalanan pasti Anda bersama kami.
+                    </p>
+                    <div class="links-grid">
+                        <a href="https://wifiukai.com" target="_blank" rel="noopener noreferrer" class="footer-link">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M0 8a8 8 0 1 0 16 0A8 8 0 0 0 0 8zm7.5-6.923c-.67.204-1.335.82-1.887 1.855A7.97 7.97 0 0 0 5.145 8a7.97 7.97 0 0 0 .468 2.268c.552 1.035 1.218 1.65 1.887 1.855V1.077zM9 13.625c.67-.204 1.335-.82 1.887-1.855A7.97 7.97 0 0 0 11.355 8a7.97 7.97 0 0 0-.468-2.268c-.552-1.035-1.218-1.65-1.887-1.855v12.55zM8 15c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7z"/></svg>
+                            Website Utama
+                        </a>
+                        <a href="https://wifiukai.com/cbt/siswa/login" target="_blank" rel="noopener noreferrer" class="footer-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H4zm0 1h8a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+                            Portal CBT Siswa
+                        </a>
+                        <a href="https://wifiukai.com/app/login" target="_blank" rel="noopener noreferrer" class="footer-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M11 1a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h6zM5 0a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V3a3 3 0 0 0-3-3H5z"/><path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+                            Login Aplikasi
+                        </a>
+                    </div>
+                    <div class="footer-bottom">
+                        <p>&copy; 2025 WIFI UKAI. All Rights Reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Registration Modal -->
+        <div id="registrationModal" class="modal-overlay">
+            <div class="modal-content">
+                <h3 class="modal-title">Formulir Pendaftaran</h3>
+                <form id="registrationForm">
+                    <input type="hidden" id="formPackageName" name="paket">
+                    <div class="form-group">
+                        <label for="formNamaLengkap">Nama Lengkap</label>
+                        <input type="text" id="formNamaLengkap" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="formAsalKampus">Asal Kampus</label>
+                        <input type="text" id="formAsalKampus" name="kampus" placeholder="Masukkan universitas Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="formRegistrasi">Registrasi</label>
+                        <select id="formRegistrasi" name="registrasi" required>
+                            <option value="" disabled selected>Pilih Tipe Registrasi</option>
+                            <option value="Individu">Individu</option>
+                            <option value="Bareng Group">Bareng Group</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="formPeriodeUkai">Periode Ujian UKAI</label>
+                        <select id="formPeriodeUkai" name="periode" required>
+                            <option value="" disabled selected>Pilih Periode Ujian</option>
+                            <option value="Februari 2026">Februari 2026</option>
+                            <option value="Agustus 2026">Agustus 2026</option>
+                        </select>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="formKonfirmasi" name="konfirmasi" required>
+                        <label for="formKonfirmasi">Saya menyatakan data yang saya berikan sudah benar.</label>
+                    </div>
+                    <div class="modal-buttons">
+                        <button type="button" id="modalCancel" class="modal-button cancel">Batal</button>
+                        <button type="submit" class="modal-button confirm">Kirim Pendaftaran ke WhatsApp</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <div class="watermark">WIFI UKAI © 2025 • Belajar Cerdas Bukan Keras</div>
+
+    <a href="https://wa.me/628536146636" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Hubungi via WhatsApp">
+        <svg fill="#FFFFFF" viewBox="0 0 1690 1680" width="28px" height="28px"><path d="M1361 1110c-33-16-193-95-223-105-30-10-52-16-74 16-22 31-84 105-104 126s-39 21-74-11c-34-31-145-54-277-171-103-91-172-204-193-239-22-35-1-54 16-71 15-15 33-39 52-52s21-33 31-54c10-22 5-42-6-57s-74-177-101-242c-27-65-54-56-74-56-19 0-42 5-63 31-22 26-85 83-85 201 0 118 87 232 99 247s172 262 416 366c59 25 109 40 148 51 74 21 139 18 190 11 57-8 172-70 196-136 24-66 24-122 16-136-8-14-30-21-63-36z" /></svg>
+    </a>
+
+    <!-- SwiperJS for 3D Carousel -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+        // --- Interactivity Script ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // ... (Kode untuk Header, Menu, Scroll, Countdown tidak berubah)
+            const header = document.querySelector('.site-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) { header.classList.add('scrolled'); } 
+                else { header.classList.remove('scrolled'); }
+            });
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const navLinks = document.querySelectorAll('.main-nav a');
+            menuToggle.addEventListener('click', () => { document.body.classList.toggle('menu-open'); });
+            navLinks.forEach(link => { link.addEventListener('click', () => { document.body.classList.remove('menu-open'); }); });
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            revealElements.forEach(el => observer.observe(el));
+            const countdownDate = new Date("Dec 1, 2025 23:59:59").getTime();
+            const timerInterval = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = countdownDate - now;
+                if (distance < 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("countdown-timer").innerHTML = "<p>PROMO TELAH BERAKHIR</p>";
+                    return;
+                }
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                document.getElementById("days").innerText = days;
+                document.getElementById("hours").innerText = hours;
+                document.getElementById("minutes").innerText = minutes;
+                document.getElementById("seconds").innerText = seconds;
+            }, 1000);
+
+            const centralCtaButton = document.getElementById('central-cta-button');
+
+            // 5. Advanced Swiper JS Initialization
+            const swiper = new Swiper('.swiper-container', {
+                effect: 'coverflow',
+                grabCursor: true,
+                centeredSlides: true,
+                slidesPerView: 'auto',
+                loop: true,
+                speed: 800,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true,
+                },
+                coverflowEffect: {
+                    rotate: 15,
+                    stretch: 0,
+                    depth: 300,
+                    modifier: 1,
+                    slideShadows: false,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    dynamicBullets: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                on: {
+                    init: function () {
+                        updateCentralCta(this);
+                        animateFeatures(this.slides[this.activeIndex]);
+                    },
+                    slideChange: function () {
+                        updateCentralCta(this);
+                        this.slides.forEach(slide => {
+                            slide.querySelectorAll('.feature-item').forEach(item => {
+                                item.style.opacity = '0';
+                                item.style.transform = 'translateX(-20px)';
+                            });
+                        });
+                        setTimeout(() => {
+                            animateFeatures(this.slides[this.activeIndex]);
+                        }, 400);
+                    }
+                }
+            });
+
+            function animateFeatures(activeSlide) {
+                if (activeSlide) {
+                    activeSlide.querySelectorAll('.feature-item').forEach(item => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateX(0)';
+                    });
+                }
+            }
+
+            function updateCentralCta(swiperInstance) {
+                const activeSlide = swiperInstance.slides[swiperInstance.activeIndex];
+                if (activeSlide) {
+                    const paket = activeSlide.getAttribute('data-paket');
+                    const ctaText = activeSlide.getAttribute('data-cta-text');
+                    const isFeatured = activeSlide.hasAttribute('data-featured');
+
+                    centralCtaButton.textContent = ctaText;
+                    centralCtaButton.setAttribute('data-paket', paket);
+                    if (isFeatured) {
+                        centralCtaButton.classList.add('featured');
+                    } else {
+                        centralCtaButton.classList.remove('featured');
+                    }
+                }
+            }
+
+
+            // 6. Registration Modal Logic
+            const modalOverlay = document.getElementById('registrationModal');
+            const registrationForm = document.getElementById('registrationForm');
+            const modalCancelBtn = document.getElementById('modalCancel');
+            
+            function hideModal() {
+                modalOverlay.classList.remove('visible');
+                registrationForm.reset();
+            }
+
+            centralCtaButton.addEventListener('click', () => {
+                const paket = centralCtaButton.getAttribute('data-paket');
+                if (paket) {
+                    document.getElementById('formPackageName').value = paket;
+                    modalOverlay.classList.add('visible');
+                }
+            });
+
+            registrationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const paket = document.getElementById('formPackageName').value;
+                const nama = document.getElementById('formNamaLengkap').value;
+                const kampus = document.getElementById('formAsalKampus').value;
+                const registrasi = document.getElementById('formRegistrasi').value;
+                const periode = document.getElementById('formPeriodeUkai').value;
+
+                const phone = '628536146636';
+                const message = `Halo WIFI UKAI, saya ingin mendaftar untuk program *${paket}*.\n\nBerikut data saya yang sudah terisi:\n\n*Nama Lengkap*: ${nama}\n*Asal Kampus*: ${kampus}\n*Registrasi*: ${registrasi}\n*Periode Ujian UKAI*: ${periode}\n*Apakah ada Penawaran Diskon?*:\n\n---\n[✓] Mohon berikan informasi kepada saya dengan seakuratnya dan data yang saya berikan sudah benar.`;
+                
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/${phone}?text=${encodedMessage}`;
+                
+                window.open(whatsappUrl, '_blank');
+                hideModal();
+            });
+
+            modalCancelBtn.addEventListener('click', hideModal);
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === modalOverlay) {
+                    hideModal();
+                }
+            });
+
+            // 7. Interactive 3D tilt for "Why Us" cards
+            const whyUsItems = document.querySelectorAll('.why-us-item');
+            const isTouchDevice = () => 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+            if (!isTouchDevice()) {
+                whyUsItems.forEach(item => {
+                    item.addEventListener('mousemove', (e) => {
+                        const rect = item.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+
+                        const centerX = rect.width / 2;
+                        const centerY = rect.height / 2;
+
+                        const rotateX = (y - centerY) / 15; // Divisor for sensitivity
+                        const rotateY = (centerX - x) / 15;
+
+                        // Apply a combined transform, keeping the floating animation in mind
+                        item.style.transform = `translateY(${-8 + (y - centerY)/50}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                    });
+
+                    item.addEventListener('mouseleave', () => {
+                        item.style.transform = ''; // Resets to CSS-defined animation
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
